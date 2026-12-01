@@ -1,0 +1,35 @@
+# macOS
+.DS_Store
+
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# STM32CubeIDE build outputs and generated libraries
+Debug/
+Release/
+Drivers/
+Middlewares/
+.settings/
+*.launch
+
+# Vivado project outputs (keep sources, .tcl, reports and screenshots only)
+*.cache/
+*.hw/
+*.ip_user_files/
+*.runs/
+*.sim/
+*.gen/
+.Xil/
+*.jou
+*.log
+*.str
+vivado*.backup.*
+
+# Vitis workspace outputs
+_ide/
+.metadata/
+build/
+export/
+logs/
