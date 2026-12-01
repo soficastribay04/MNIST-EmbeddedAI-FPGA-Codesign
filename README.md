@@ -19,7 +19,7 @@ PC (Python) --- 784 pixels (UART) --->  board (inference)  --- result (UART) ---
 | Part | Target | Tool | Model | Course | Status |
 |---|---|---|---|---|---|
 | [1. CNN on STM32](1_CNN_STM32_XCubeAI) | STM32L4R9 | X-CUBE-AI | CNN, 6,478 parameters | Embedded AI | ✅ 99/100 on the board |
-| [2. MLP on STM32](2_MLP_STM32_XCubeAI) | STM32L4R9 | X-CUBE-AI (compression) | MLP 784-512-256-128-64-10, 575,050 parameters | Embedded AI | in progress |
+| [2. MLP on STM32](2_MLP_STM32_XCubeAI) | STM32L4R9 | X-CUBE-AI (compression low) | MLP 784-512-256-128-64-10, 575,050 parameters | Embedded AI | ✅ 100/100 on the board |
 | [3. MLP on Zynq](3_MLP_Zynq_AIfES) | ZedBoard (ARM + PL) | AIfES, Vivado, Vitis | same MLP | Embedded AI + FPGA & Co-design | in progress |
 
 Part 3 is done in three steps:
@@ -33,10 +33,11 @@ Part 3 is done in three steps:
 | | Part 1 — CNN, STM32 | Part 2 — MLP, STM32 | Part 3 — MLP, Zynq ARM | Part 3 — MLP, Zynq ARM + IP |
 |---|---|---|---|---|
 | Parameters | 6,478 | 575,050 | 575,050 | 575,050 |
-| MACC / inference | 23,874 | | | |
-| Weights memory | 25.3 KiB | | 2.19 MiB (F32) | 2.19 MiB (F32) |
-| RAM for inference | 5.86 KiB | | 6,272 B (AIfES buffers) | |
-| Accuracy on the board (100 images) | 99/100 | | | |
+| Test accuracy in Python | — | 97.84 % (balanced test set) | 97.84 % | 97.84 % |
+| MACC / inference | 23,874 | 576,160 | 576,160 | 576,160 |
+| Weights memory | 25.3 KiB | 593 KiB (compressed, 2.19 MiB in float32) | 2.19 MiB (F32) | 2.19 MiB (F32) |
+| RAM for inference | 5.86 KiB | 7.97 KiB | 6,272 B (AIfES buffers) | |
+| Accuracy on the board (100 images) | 99/100 | 100/100 | | |
 | Inference time | | | | |
 
 ## Tools

@@ -33,7 +33,8 @@ fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13, 4.5), gridspec_kw={"width_rati
 # Left: confidence of the predicted class for each image
 x = np.arange(1, n + 1)
 ax1.bar(x[ok],  conf[ok],  color="#4C78A8", width=0.8, label="correct")
-ax1.bar(x[~ok], conf[~ok], color="#E45756", width=0.8, label="wrong")
+if (~ok).any():
+    ax1.bar(x[~ok], conf[~ok], color="#E45756", width=0.8, label="wrong")
 for i in np.where(~ok)[0]:
     ax1.annotate(f"{labels[i]}→{preds[i]}", (x[i], conf[i]), xytext=(0, 6),
                  textcoords="offset points", ha="center", fontsize=10, fontweight="bold", color="#E45756",
