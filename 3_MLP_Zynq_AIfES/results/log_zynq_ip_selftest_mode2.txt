@@ -1,0 +1,21 @@
+=== AIfES MNIST on Zynq (mnist-mlp-5layers-0frozen-pretrained-crossentropy-adam) ===
+AIfES needs an inference memory of:6272
+You can use this size and create an array to avoid using malloc.
+Model created
+IP test: 1.5 * 2.0 = 3.0 (expected 3.0)
+IP self-test: 0 / 10000 products different from the ARM
+Dense layers: mode 2 (0 = ARM, 1 = IP naive, 2 = IP reuse A, 3 = IP reuse A + skip 0)
+img 0: label=4 keras=4 aifes=4  SCORES: 0.0000 0.0000 0.0006 0.0000 0.9949 0.0001 0.0002 0.0034 0.0000 0.0008
+img 1: label=5 keras=5 aifes=5  SCORES: 0.0000 0.0000 0.0000 0.0000 0.0000 1.0000 0.0000 0.0000 0.0000 0.0000
+img 2: label=7 keras=7 aifes=7  SCORES: 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 1.0000 0.0000 0.0000
+img 3: label=0 keras=0 aifes=0  SCORES: 1.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000
+img 4: label=2 keras=2 aifes=2  SCORES: 0.0000 0.0000 1.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000
+img 5: label=5 keras=5 aifes=5  SCORES: 0.0000 0.0000 0.0007 0.0034 0.0000 0.9913 0.0000 0.0000 0.0001 0.0046
+img 6: label=3 keras=3 aifes=3  SCORES: 0.0000 0.0000 0.0000 1.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000
+img 7: label=0 keras=0 aifes=0  SCORES: 1.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000
+img 8: label=1 keras=1 aifes=1  SCORES: 0.0000 1.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000
+img 9: label=1 keras=1 aifes=1  SCORES: 0.0000 1.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000
+Self-test: 10/10 vs label, 10/10 vs Keras
+Mean inference time: 69493 us (mode 2)
+Multiplications in the IP per inference: 574080
+READY

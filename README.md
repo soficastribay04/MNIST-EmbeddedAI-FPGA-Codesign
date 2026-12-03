@@ -20,13 +20,13 @@ PC (Python) --- 784 pixels (UART) --->  board (inference)  --- result (UART) ---
 |---|---|---|---|---|---|
 | [1. CNN on STM32](1_CNN_STM32_XCubeAI) | STM32L4R9 | X-CUBE-AI | CNN, 6,478 parameters | Embedded AI | ✅ 99/100 on the board |
 | [2. MLP on STM32](2_MLP_STM32_XCubeAI) | STM32L4R9 | X-CUBE-AI (compression low) | MLP 784-512-256-128-64-10, 575,050 parameters | Embedded AI | ✅ 100/100 on the board |
-| [3. MLP on Zynq](3_MLP_Zynq_AIfES) | ZedBoard (ARM + PL) | AIfES, Vivado, Vitis | same MLP | Embedded AI + FPGA & Co-design | in progress |
+| [3. MLP on Zynq](3_MLP_Zynq_AIfES) | ZedBoard (ARM + PL) | AIfES, Vivado, Vitis | same MLP | Embedded AI + FPGA & Co-design | ✅ 100/100 on the board, with and without the IP |
 
 Part 3 is done in three steps:
 
 1. **Software only:** AIfES F32 inference on the ARM Cortex-A9 (Vivado block design with the processing system, Vitis standalone application).
 2. **Hardware IP:** a floating-point multiplication IP created with *Create and Package New IP* (AXI4-Lite slave), added to the block design, new bitstream.
-3. **HW/SW co-design:** AIfES calls the IP from the ARM (`myIP_writeReg` / `myIP_readReg`), results and inference time compared with the software-only version, and memory analysis (weights, activations, what fits in the PL).
+3. **HW/SW co-design:** the AIfES dense layers call the IP from the ARM (`Xil_Out32` / `Xil_In32`), in 4 modes; results and inference time compared with the software-only version, and memory analysis (weights, activations, what fits in the PL).
 
 ## Results summary
 
@@ -36,9 +36,10 @@ Part 3 is done in three steps:
 | Test accuracy in Python | — | 97.84 % (balanced test set) | 97.84 % | 97.84 % |
 | MACC / inference | 23,874 | 576,160 | 576,160 | 576,160 |
 | Weights memory | 25.3 KiB | 593 KiB (compressed, 2.19 MiB in float32) | 2.19 MiB (F32) | 2.19 MiB (F32) |
-| RAM for inference | 5.86 KiB | 7.97 KiB | 6,272 B (AIfES buffers) | |
-| Accuracy on the board (100 images) | 99/100 | 100/100 | | |
-| Inference time | | | | |
+| RAM for inference | 5.86 KiB | 7.97 KiB | 6,272 B (AIfES buffers) | 6,272 B |
+| Accuracy on the board (100 images) | 99/100 | 100/100 | 100/100 | 100/100 (same scores as the ARM) |
+| Inference time | — | — | 17.6 ms | 52.0 ms (best of 4 modes; AXI bus cost ≈ 60 ns per access) |
+| Hardware used in the PL | — | — | — | 198 LUT, 205 FF, 2 DSP48, timing met at 100 MHz |
 
 ## Tools
 
