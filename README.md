@@ -1,7 +1,7 @@
 # MNIST on embedded targets: STM32 (X-CUBE-AI) and Zynq (AIfES + custom IP)
 
 **Sofia Castrillon Bayona** — MINES Saint-Étienne (ISMIN), Semester 9
-Courses: **Embedded AI** and **FPGA & HW/SW Co-design**
+Courses: **Embedded AI** and **FPGA & Co-design**
 
 Handwritten digit recognition (MNIST) trained in Python/Keras, converted to C and executed on two embedded targets:
 
