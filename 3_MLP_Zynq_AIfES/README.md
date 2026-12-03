@@ -125,7 +125,11 @@ The testbenches were run with Icarus Verilog (`iverilog -g2005`); they also run 
 | DSP48E1 | 2 | 0 | 220 | 0.91 % |
 | BRAM | 0 | 0 | 140 (36 Kb) | 0 % |
 
-Timing at 100 MHz: **WNS = +2.261 ns**, WHS = +0.071 ns, all constraints met (the critical path is about 7.7 ns, so ≈ 129 MHz would be possible). Reports: [utilization](results/utilization_hierarchy.png), [timing](results/timing_summary.png).
+![Vivado hierarchical utilization](results/utilization_hierarchy.png)
+
+Timing at 100 MHz: **WNS = +2.261 ns**, WHS = +0.071 ns, all constraints met (the critical path is about 7.7 ns, so ≈ 129 MHz would be possible).
+
+![Vivado timing summary](results/timing_summary.png)
 
 ## 4. AIfES with the IP (step 3)
 
@@ -154,6 +158,10 @@ Timing with the A9 global timer (`XTime_GetTime`), mean over the 10 self-test im
 - 574,080 is exactly the number of weights of the network: every multiplication goes through the IP.
 - The **scores of the 100 images are identical**, digit by digit, with and without the IP ([ARM log](results/log_zynq_uart_arm_only.txt), [IP log](results/log_zynq_uart_ip_mode3.txt)), and the 10 self-test scores are the same in the 4 modes ([screenshots](results)).
 - 25 % of the products are skipped in mode 3: the outputs of the ReLU layers that are exactly 0 (the input layer has no zeros, because the pixels are normalised to [−0.5, 0.5]).
+
+UART output in the best mode (`HW_REUSE_SKIP0`): IP self-test 0 / 10,000 different, 10/10 images, time per inference.
+
+![UART output, IP reuse A + skip 0](results/uart_mode3_ip_reuse_skip0.png)
 
 ## 6. HW/SW co-design analysis
 
